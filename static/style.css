@@ -1,0 +1,164 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    overflow-x: hidden;
+}
+
+/* GLASS TEXT */
+.glow {
+    font-size: 42px;
+    background: linear-gradient(90deg, #a29bfe, #6c5ce7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* BACKGROUND BLOBS */
+.bg-blobs {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #6c5ce7, transparent);
+    border-radius: 50%;
+    animation: float 10s infinite ease-in-out;
+    opacity: 0.4;
+}
+
+.blob:nth-child(2) {
+    left: 60%;
+    animation-duration: 12s;
+}
+
+.blob:nth-child(3) {
+    left: 30%;
+    top: 60%;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-50px); }
+    100% { transform: translateY(0); }
+}
+
+/* CONTAINER */
+.container {
+    text-align: center;
+    padding: 40px;
+}
+
+/* CARDS */
+.upload-box,
+.instructions {
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    margin: 20px auto;
+    width: 320px;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    transform: scale(1.05);
+}
+
+/* BUTTON */
+.generate-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.generate-btn:hover {
+    transform: scale(1.1);
+}
+
+/* INPUTS */
+.questions input,
+.questions select {
+    display: block;
+    margin: 10px auto;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    width: 200px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    padding: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* CHARTS */
+.charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.chart-card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+/* INSTRUCTIONS */
+.instructions {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.instructions h3 {
+    color: #a29bfe;
+}
+
+/* HIDDEN */
+.hidden {
+    display: none;
+}

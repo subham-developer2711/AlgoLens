@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AlgoLens</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-blobs">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <h1 class="glow">AlgoLens</h1>
+    <p class="tagline">Scroll Smarter. Understand Yourself.</p>
+
+    <!-- UPLOAD -->
+    <div class="upload-box">
+        <p>Drop your YouTube watch-history</p>
+
+        <input type="file" id="fileInput" hidden>
+
+        <button onclick="document.getElementById('fileInput').click()">
+            Choose File
+        </button>
+
+        <p id="fileName"></p>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="instructions">
+        <h3>How to get your data</h3>
+        <ol>
+            <li>
+                Go to
+                <a href="https://takeout.google.com" target="_blank">Google Takeout</a>
+            </li>
+            <li>Select only <b>YouTube & YouTube Music</b></li>
+            <li>Choose <b>History (JSON format)</b></li>
+            <li>Download and upload here</li>
+        </ol>
+    </div>
+
+    <!-- USER INPUT QUESTIONS -->
+    <div class="questions">
+        <h2>Your Reality Check</h2>
+
+        <label>What is productivity for you?</label>
+        <select id="productivityType">
+            <option>Studying</option>
+            <option>Skill Building</option>
+            <option>Balanced Life</option>
+        </select>
+
+        <label>Target productive hours?</label>
+        <input type="number" id="hours" placeholder="be honest">
+    </div>
+
+    <!-- BUTTON -->
+    <button class="generate-btn" onclick="generateStats()">
+        Generate Stats
+    </button>
+
+    <!-- DASHBOARD (HIDDEN INITIALLY) -->
+    <div class="dashboard hidden" id="dashboard">
+
+        <h1 class="title">AlgoLens Dashboard</h1>
+        <p class="subtitle">Your digital behavior breakdown</p>
+
+        <!-- STATS -->
+        <div class="stats">
+
+            <div class="card">
+                <h3>Dominant Category</h3>
+                <p id="dominant">-</p>
+            </div>
+
+            <div class="card">
+                <h3>Productivity</h3>
+                <p id="productivity">-</p>
+            </div>
+
+            <div class="card">
+                <h3>Doom Score</h3>
+                <p id="doom">-</p>
+            </div>
+
+            <div class="card">
+                <h3>Insight</h3>
+                <p id="suggestion">-</p>
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+        <div class="charts">
+
+            <div class="chart-card">
+                <h3>Content Breakdown</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Usage Timing</h3>
+                <canvas id="timeChart"></canvas>
+            </div>
+
+            <div class="chart-card full">
+                <h3>Productivity vs Doom</h3>
+                <canvas id="scoreChart"></canvas>
+
+                <!-- SAFE BUTTON (NO CRASH RISK) -->
+                <button onclick="downloadReport()">
+                    Download Report
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
